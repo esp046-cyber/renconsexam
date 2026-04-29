@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E&I Technician Qualification Exam – Rencons Heavy Industries</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Source+Sans+3:wght@300;400;600&display=swap');
+
+  :root {
+    --bg-primary: #0a0e17;
+    --bg-secondary: #0f1524;
+    --bg-card: #131929;
+    --bg-card-hover: #1a2235;
+    --accent-blue: #1e6fff;
+    --accent-cyan: #00c8e0;
+    --accent-orange: #ff6b2b;
+    --accent-green: #00e676;
+    --accent-yellow: #ffd600;
+    --accent-red: #ff3d57;
+    --border: #1e2d4a;
+    --border-bright: #2a4070;
+    --text-primary: #e8edf5;
+    --text-secondary: #8899bb;
+    --text-dim: #4a5878;
+    --scenario-bg: #0d1e35;
+    --scenario-border: #1e4070;
+    --correct: #00e676;
+    --incorrect: #ff3d57;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(30,111,255,0.12) 0%, transparent 70%),
+      repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(30,111,255,0.03) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(30,111,255,0.03) 40px);
+  }
+
+  /* HEADER */
+  #app-header {
+    background: linear-gradient(135deg, #0a1628 0%, #0d1e3a 50%, #0a1628 100%);
+    border-bottom: 2px solid var(--accent-blue);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 30px rgba(30,111,255,0.25);
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 24px;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .header-logo-area {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .header-logo {
+    width: 46px; height: 46px;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 18px; font-weight: 700;
+    color: #fff;
+    letter-spacing: 1px;
+    flex-shrink: 0;
+    box-shadow: 0 0 20px rgba(30,111,255,0.4);
+  }
+  .header-title-block h1 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: clamp(13px, 2.5vw, 18px);
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+  }
+  .header-title-block p {
+    font-size: 11px;
+    color: var(--accent-cyan);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  #timer-display {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 22px;
+    color: var(--accent-cyan);
+    background: rgba(0,200,224,0.08);
+    border: 1px solid rgba(0,200,224,0.3);
+    padding: 6px 16px;
+    border-radius: 6px;
+    min-width: 90px;
+    text-align: center;
+    letter-spacing: 2px;
+  }
+  #timer-display.warning { color: var(--accent-orange); border-color: rgba(255,107,43,0.4); background: rgba(255,107,43,0.08); }
+  #timer-display.danger { color: var(--accent-red); border-color: rgba(255,61,87,0.5); background: rgba(255,61,87,0.1); animation: blink 0.8s infinite; }
+  @keyframes blink { 50% { opacity: 0.5; } }
+
+  .btn {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 8px 20px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent-blue), #1559cc);
+    color: #fff;
+    box-shadow: 0 0 16px rgba(30,111,255,0.35);
+  }
+  .btn-primary:hover { background: linear-gradient(135deg, #2a7fff, #1e6fff); box-shadow: 0 0 24px rgba(30,111,255,0.55); transform: translateY(-1px); }
+  .btn-danger {
+    background: linear-gradient(135deg, var(--accent-orange), #d94e1a);
+    color: #fff;
+    box-shadow: 0 0 14px rgba(255,107,43,0.3);
+  }
+  .btn-danger:hover { transform: translateY(-1px); box-shadow: 0 0 22px rgba(255,107,43,0.5); }
+  .btn-success {
+    background: linear-gradient(135deg, #00b865, #00e676);
+    color: #0a0e17;
+    box-shadow: 0 0 14px rgba(0,230,118,0.3);
+  }
+  .btn-success:hover { transform: translateY(-1px); box-shadow: 0 0 22px rgba(0,230,118,0.5); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none !important; }
+
+  /* PROGRESS */
+  .progress-bar-wrap {
+    height: 3px;
+    background: rgba(255,255,255,0.05);
+  }
+  #progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan));
+    transition: width 0.4s ease;
+    box-shadow: 0 0 8px var(--accent-cyan);
+  }
+
+  /* MAIN */
+  #main-wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 16px 60px;
+  }
+
+  /* STATUS BAR */
+  #status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 18px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .status-item { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .status-label { font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1.5px; }
+  .status-value { font-family: 'Share Tech Mono', monospace; font-size: 18px; color: var(--accent-cyan); font-weight: bold; }
+
+  /* SCENARIO BLOCK */
+  .scenario-block {
+    background: var(--scenario-bg);
+    border: 1px solid var(--scenario-border);
+    border-left: 4px solid var(--accent-orange);
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .scenario-label {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent-orange);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .scenario-label::before { content: '⚠'; font-size: 13px; }
+  .scenario-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--accent-cyan);
+    margin-bottom: 8px;
+  }
+  .scenario-body {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  /* QUESTION CARD */
+  .question-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 22px 18px;
+    margin-bottom: 16px;
+    transition: border-color 0.3s;
+    position: relative;
+  }
+  .question-card:hover { border-color: var(--border-bright); }
+  .question-card.answered-correct { border-color: var(--correct); background: #0a1f15; }
+  .question-card.answered-incorrect { border-color: var(--incorrect); background: #1f0a0e; }
+
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .q-number {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: var(--text-dim);
+    background: rgba(255,255,255,0.04);
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+  }
+  .q-difficulty {
+    font-size: 10px;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+  .diff-easy { background: rgba(0,230,118,0.1); color: var(--accent-green); border: 1px solid rgba(0,230,118,0.2); }
+  .diff-moderate { background: rgba(255,214,0,0.1); color: var(--accent-yellow); border: 1px solid rgba(255,214,0,0.2); }
+  .diff-hard { background: rgba(255,61,87,0.1); color: var(--accent-red); border: 1px solid rgba(255,61,87,0.2); }
+
+  .q-text {
+    font-size: 15px;
+    color: var(--text-primary);
+    line-height: 1.65;
+    margin-bottom: 16px;
+  }
+
+  .choices { display: flex; flex-direction: column; gap: 8px; }
+  .choice-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 11px 14px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.02);
+    cursor: pointer;
+    transition: all 0.18s;
+    user-select: none;
+  }
+  .choice-label:hover { background: var(--bg-card-hover); border-color: var(--accent-blue); }
+  .choice-label input { display: none; }
+  .choice-key {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: var(--accent-blue);
+    background: rgba(30,111,255,0.1);
+    border: 1px solid rgba(30,111,255,0.25);
+    border-radius: 4px;
+    padding: 2px 7px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .choice-text { font-size: 14px; color: var(--text-secondary); line-height: 1.5; }
+
+  .choice-label.selected { background: rgba(30,111,255,0.12); border-color: var(--accent-blue); }
+  .choice-label.selected .choice-text { color: var(--text-primary); }
+  .choice-label.correct-answer { background: rgba(0,230,118,0.12) !important; border-color: var(--correct) !important; }
+  .choice-label.correct-answer .choice-key { color: var(--correct); background: rgba(0,230,118,0.15); border-color: rgba(0,230,118,0.3); }
+  .choice-label.correct-answer .choice-text { color: var(--correct); }
+  .choice-label.wrong-answer { background: rgba(255,61,87,0.1) !important; border-color: var(--incorrect) !important; }
+  .choice-label.wrong-answer .choice-key { color: var(--incorrect); background: rgba(255,61,87,0.15); border-color: rgba(255,61,87,0.3); }
+  .choice-label.wrong-answer .choice-text { color: var(--incorrect); }
+  .choice-label.disabled { cursor: not-allowed; pointer-events: none; }
+
+  /* RESULT FEEDBACK */
+  .q-feedback {
+    margin-top: 10px;
+    font-size: 13px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    display: none;
+  }
+  .q-feedback.show { display: block; }
+  .q-feedback.correct { background: rgba(0,230,118,0.08); color: var(--correct); border: 1px solid rgba(0,230,118,0.2); }
+  .q-feedback.incorrect { background: rgba(255,61,87,0.08); color: var(--accent-red); border: 1px solid rgba(255,61,87,0.2); }
+
+  /* SUBMIT SECTION */
+  #submit-section {
+    text-align: center;
+    margin: 30px 0;
+    padding: 24px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  #submit-section p { color: var(--text-secondary); font-size: 14px; margin-bottom: 16px; }
+
+  /* RESULTS PANEL */
+  #results-panel {
+    display: none;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 30px;
+  }
+  .results-header {
+    background: linear-gradient(135deg, #0a1628, #0d2040);
+    border-bottom: 2px solid var(--accent-blue);
+    padding: 24px;
+    text-align: center;
+  }
+  .results-header h2 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+  .score-big {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 64px;
+    font-weight: bold;
+    line-height: 1;
+    margin: 12px 0;
+  }
+  .score-big.hq { color: var(--accent-green); text-shadow: 0 0 30px rgba(0,230,118,0.5); }
+  .score-big.q { color: var(--accent-cyan); text-shadow: 0 0 30px rgba(0,200,224,0.5); }
+  .score-big.ni { color: var(--accent-yellow); text-shadow: 0 0 30px rgba(255,214,0,0.5); }
+  .score-big.nr { color: var(--accent-red); text-shadow: 0 0 30px rgba(255,61,87,0.5); }
+
+  .skill-rating {
+    display: inline-block;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 8px 28px;
+    border-radius: 30px;
+    margin: 8px 0;
+  }
+  .skill-rating.hq { background: rgba(0,230,118,0.15); color: var(--accent-green); border: 2px solid rgba(0,230,118,0.4); }
+  .skill-rating.q { background: rgba(0,200,224,0.12); color: var(--accent-cyan); border: 2px solid rgba(0,200,224,0.35); }
+  .skill-rating.ni { background: rgba(255,214,0,0.12); color: var(--accent-yellow); border: 2px solid rgba(255,214,0,0.3); }
+  .skill-rating.nr { background: rgba(255,61,87,0.12); color: var(--accent-red); border: 2px solid rgba(255,61,87,0.3); }
+
+  .results-stats {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .stat-box {
+    text-align: center;
+    padding: 12px 20px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    min-width: 100px;
+  }
+  .stat-box .s-val { font-family: 'Share Tech Mono', monospace; font-size: 28px; margin-bottom: 4px; }
+  .stat-box .s-lbl { font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1.5px; }
+  .stat-correct .s-val { color: var(--correct); }
+  .stat-incorrect .s-val { color: var(--incorrect); }
+  .stat-skipped .s-val { color: var(--accent-yellow); }
+  .stat-time .s-val { color: var(--accent-cyan); }
+
+  .results-actions {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    padding: 24px;
+    flex-wrap: wrap;
+  }
+
+  /* FOOTER */
+  #app-footer {
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border);
+    padding: 14px 24px;
+    text-align: center;
+  }
+  #app-footer p { font-size: 12px; color: var(--text-dim); letter-spacing: 0.5px; }
+  #app-footer span { color: var(--accent-blue); }
+
+  /* LOADING SCREEN */
+  #loading-screen {
+    position: fixed; inset: 0;
+    background: var(--bg-primary);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    z-index: 999;
+    gap: 20px;
+  }
+  .loading-logo {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 48px; font-weight: 700;
+    color: var(--accent-cyan);
+    letter-spacing: 4px;
+    text-shadow: 0 0 40px rgba(0,200,224,0.6);
+  }
+  .loading-sub { font-size: 13px; color: var(--text-dim); letter-spacing: 3px; text-transform: uppercase; }
+  .loading-bar-wrap { width: 280px; height: 3px; background: rgba(255,255,255,0.06); border-radius: 2px; overflow: hidden; }
+  .loading-bar-inner { height: 100%; background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan)); animation: loadAnim 1.2s ease forwards; }
+  @keyframes loadAnim { from { width: 0%; } to { width: 100%; } }
+  .loading-msg { font-size: 12px; color: var(--text-dim); font-family: 'Share Tech Mono', monospace; animation: fadeMsg 1s ease infinite alternate; }
+  @keyframes fadeMsg { to { opacity: 0.3; } }
+
+  /* INTRO */
+  #intro-panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .intro-header {
+    background: linear-gradient(135deg, #091426 0%, #0d2040 100%);
+    border-bottom: 2px solid var(--accent-blue);
+    padding: 28px 28px 22px;
+  }
+  .intro-header h2 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 22px; font-weight: 700;
+    color: var(--accent-cyan);
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+  .intro-header p { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+  .intro-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    padding: 22px 28px;
+  }
+  .intro-item {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .intro-item .i-label { font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 4px; }
+  .intro-item .i-val { font-family: 'Rajdhani', sans-serif; font-size: 16px; font-weight: 700; color: var(--text-primary); }
+  .intro-actions { padding: 20px 28px 24px; display: flex; gap: 12px; flex-wrap: wrap; }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg-primary); }
+  ::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 3px; }
+
+  @media (max-width: 600px) {
+    .header-top { padding: 10px 14px; }
+    #main-wrap { padding: 14px 10px 50px; }
+    .question-card { padding: 16px 14px; }
+    .score-big { font-size: 48px; }
+    .results-stats { gap: 10px; }
+    .stat-box { padding: 10px 14px; min-width: 80px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loading-screen">
+  <div class="loading-logo">R·H·I</div>
+  <div class="loading-sub">Rencons Heavy Industries — Qualification System</div>
+  <div class="loading-bar-wrap"><div class="loading-bar-inner"></div></div>
+  <div class="loading-msg">Initializing exam engine...</div>
+</div>
+
+<!-- HEADER -->
+<header id="app-header">
+  <div class="header-top">
+    <div class="header-logo-area">
+      <div class="header-logo">E&amp;I</div>
+      <div class="header-title-block">
+        <h1>E&amp;I Technician Qualification Exam – Rencons Heavy Industries (Russia Deployment)</h1>
+        <p>Rensol Recruitment Services · Assessment Platform</p>
+      </div>
+    </div>
+    <div class="header-controls">
+      <div id="timer-display">90:00</div>
+      <button class="btn btn-danger" id="btn-reset" onclick="resetExam()">↺ New Exam</button>
+    </div>
+  </div>
+  <div class="progress-bar-wrap">
+    <div id="progress-bar" style="width:0%"></div>
+  </div>
+</header>
+
+<!-- MAIN -->
+<div id="main-wrap">
+
+  <!-- STATUS BAR -->
+  <div id="status-bar">
+    <div class="status-item"><span class="status-label">Question</span><span class="status-value" id="stat-current">0</span></div>
+    <div class="status-item"><span class="status-label">Total</span><span class="status-value">100</span></div>
+    <div class="status-item"><span class="status-label">Answered</span><span class="status-value" id="stat-answered">0</span></div>
+    <div class="status-item"><span class="status-label">Skipped</span><span class="status-value" id="stat-skipped">0</span></div>
+    <div class="status-item"><span class="status-label">Exam #</span><span class="status-value" id="stat-exam">1</span></div>
+  </div>
+
+  <!-- INTRO PANEL -->
+  <div id="intro-panel">
+    <div class="intro-header">
+      <h2>⚡ Welcome to the E&amp;I Technician Assessment</h2>
+      <p>This qualification exam is designed to evaluate your field competency in Electrical &amp; Instrumentation work for heavy industrial deployments. Questions simulate real-world scenarios encountered on oil &amp; gas and petrochemical facilities.</p>
+    </div>
+    <div class="intro-grid">
+      <div class="intro-item"><div class="i-label">Questions</div><div class="i-val">100 Items</div></div>
+      <div class="intro-item"><div class="i-label">Time Limit</div><div class="i-val">90 Minutes</div></div>
+      <div class="intro-item"><div class="i-label">Format</div><div class="i-val">Multiple Choice</div></div>
+      <div class="intro-item"><div class="i-label">Passing Score</div><div class="i-val">75%</div></div>
+      <div class="intro-item"><div class="i-label">Randomized</div><div class="i-val">Every Reset</div></div>
+      <div class="intro-item"><div class="i-label">Deployment</div><div class="i-val">Russia · RHI</div></div>
+    </div>
+    <div class="intro-actions">
+      <button class="btn btn-primary" onclick="startExam()">▶ Start Exam</button>
+    </div>
+  </div>
+
+  <!-- EXAM CONTAINER -->
+  <div id="exam-container" style="display:none"></div>
+
+  <!-- SUBMIT SECTION -->
+  <div id="submit-section" style="display:none">
+    <p>Review your answers before submitting. You cannot change answers after submission.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-success" id="btn-submit" onclick="submitExam()">✔ Submit Exam</button>
+      <button class="btn btn-danger" onclick="resetExam()">↺ Generate New Exam</button>
+    </div>
+  </div>
+
+  <!-- RESULTS PANEL -->
+  <div id="results-panel">
+    <div class="results-header">
+      <h2>EXAM RESULTS</h2>
+      <div class="score-big" id="score-display">--</div>
+      <div id="skill-rating-display"></div>
+      <div id="score-sub" style="font-size:14px;color:var(--text-secondary);margin-top:8px"></div>
+    </div>
+    <div class="results-stats">
+      <div class="stat-box stat-correct"><div class="s-val" id="r-correct">0</div><div class="s-lbl">Correct</div></div>
+      <div class="stat-box stat-incorrect"><div class="s-val" id="r-incorrect">0</div><div class="s-lbl">Incorrect</div></div>
+      <div class="stat-box stat-skipped"><div class="s-val" id="r-skipped">0</div><div class="s-lbl">Unanswered</div></div>
+      <div class="stat-box stat-time"><div class="s-val" id="r-time">--</div><div class="s-lbl">Time Used</div></div>
+    </div>
+    <div class="results-actions">
+      <button class="btn btn-danger" onclick="resetExam()">↺ Generate New Exam</button>
+      <button class="btn btn-primary" onclick="reviewAnswers()">🔍 Review Answers</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer id="app-footer">
+  <p>No Placement Fee &nbsp;|&nbsp; No Processing Fee &nbsp;|&nbsp; <span>For Recruitment Simulation Only</span> &nbsp;|&nbsp; Rensol Recruitment · Rencons Heavy Industries · Russia Deployment</p>
+</footer>
+
+<script>
+// ============================================================
+// QUESTION BANK — 150+ questions, drawn & shuffled to 100
+// ============================================================
+const QUESTION_BANK = [
+
+// ---- SAFETY / LOTO / PTW ----
+{t:"easy",cat:"Safety",q:"What does LOTO stand for in industrial safety?",choices:["Lock-Out Tag-Out","Line-Out Turn-Off","Load-Off Track-Out","Level-Out Tie-Out"],a:0,exp:"LOTO stands for Lock-Out Tag-Out, a safety procedure to isolate energy sources during maintenance."},
+{t:"easy",cat:"Safety",q:"Before performing maintenance on an energized panel, which document must be issued?",choices:["Daily Inspection Report","Permit to Work (PTW)","Material Requisition Form","Job Safety Analysis only"],a:1,exp:"A Permit to Work (PTW) must be issued before any maintenance on energized equipment."},
+{t:"moderate",cat:"Safety",q:"A technician is about to work on a 480V MCC. After de-energizing the breaker, the NEXT immediate step is:",choices:["Begin work immediately","Apply personal lock and tag","Call the supervisor","Test for voltage only"],a:1,exp:"After de-energizing, the technician must apply a personal lock and tag before performing any testing or work."},
+{t:"moderate",cat:"Safety",q:"What color is typically used for 'Danger – Do Not Operate' tags in oil & gas facilities?",choices:["Yellow","Green","Red","Blue"],a:2,exp:"Red is the universally accepted color for Danger tags indicating equipment must not be operated."},
+{t:"hard",cat:"Safety",q:"During multi-craft LOTO, Technician A finishes first and removes his lock. Technician B is still working. What is the status of the lockout?",choices:["Safe – one lock remains","Unsafe – the device is no longer fully locked","Safe – supervisor decides","Unsafe only if the breaker trips"],a:1,exp:"All authorized individuals must maintain their locks until they personally complete their work. Removing one lock does not affect others, but the safety depends on all authorized persons' locks being present."},
+{t:"easy",cat:"Safety",q:"PPE required when working near high-voltage switchgear typically includes:",choices:["Hard hat only","Safety glasses and gloves","Arc flash rated face shield, insulated gloves, and flame-resistant clothing","Steel-toed shoes only"],a:2,exp:"Arc flash PPE is mandatory near energized high-voltage switchgear."},
+{t:"moderate",cat:"Safety",q:"An H2S gas detector alarm sounds in the instrumentation room. First action is:",choices:["Investigate the source","Evacuate and activate the emergency response plan","Silence the alarm and check calibration","Continue working until confirmed"],a:1,exp:"H2S is immediately dangerous to life and health. Evacuation and emergency response activation is the first priority."},
+{t:"hard",cat:"Safety",q:"A simultaneous operations (SIMOPS) scenario exists when:",choices:["Two technicians work in the same area","Two or more operations with conflicting hazards occur in overlapping areas at the same time","Two permits are issued in the same day","Any hot work occurs near the plant"],a:1,exp:"SIMOPS refers to concurrent operations with potential interaction hazards requiring special coordination."},
+
+// ---- ELECTRICAL TROUBLESHOOTING ----
+{t:"easy",cat:"Electrical",q:"A 3-phase motor fails to start. The first instrument check is:",choices:["Megger test on motor windings","Check supply voltage at MCC terminals","Replace the motor contactor","Check the motor nameplate"],a:1,exp:"Always verify power supply is present before performing more invasive tests."},
+{t:"moderate",cat:"Electrical",q:"A motor draws higher-than-rated current on all three phases. This most likely indicates:",choices:["Open phase","Overloaded mechanical load","Blown fuse on one phase","Incorrect motor direction"],a:1,exp:"Higher current on all three phases simultaneously is a classic sign of mechanical overload."},
+{t:"moderate",cat:"Electrical",q:"During a motor run test, you measure 240V on two phases and 0V on the third at the motor terminals. The fault is most likely:",choices:["Faulty motor winding","Open circuit – blown fuse or tripped breaker on Phase 3","Loose motor terminal","Overloaded drive"],a:1,exp:"A zero-voltage reading on one phase at motor terminals indicates an open circuit on that phase."},
+{t:"hard",cat:"Electrical",q:"Insulation resistance of a 415V motor winding reads 0.8 MΩ at 500V DC Megger. According to IEEE 43, this motor should be:",choices:["Placed back in service immediately","Dried out and retested before energizing","Operated at reduced load","Declared serviceable – 0.8 MΩ exceeds the minimum"],a:1,exp:"IEEE 43 recommends minimum insulation resistance of 1 MΩ for low-voltage machines. 0.8 MΩ indicates moisture or contamination; the motor must be dried before reuse."},
+{t:"moderate",cat:"Electrical",q:"What does a 'ground fault' in a cable system mean?",choices:["Phase-to-phase short circuit","An unintended conductive path between a conductor and earth","Open circuit in neutral","Overloaded cable insulation"],a:1,exp:"A ground fault is an unintended electrical connection between an energized conductor and the earth or grounded metal."},
+{t:"easy",cat:"Electrical",q:"A neutral wire in a single-phase circuit is identified by which color (IEC standard)?",choices:["Red","Blue","Yellow/Green","Brown"],a:1,exp:"Under IEC 60446, neutral is blue, live/phase is brown, and protective earth is green/yellow."},
+{t:"hard",cat:"Electrical",q:"You measure 4.8A phase current on a balanced 3-phase system rated at 5A FLA. Power factor is 0.85. What is the approximate kVA for a 415V system?",choices:["2.5 kVA","3.46 kVA","2.94 kVA","6.0 kVA"],a:1,exp:"kVA = √3 × V × I = 1.732 × 415 × 4.8 ≈ 3.46 kVA. Power factor determines kW, not kVA."},
+{t:"moderate",cat:"Electrical",q:"A VFD (Variable Frequency Drive) output shows all three phase voltages are present, but the motor hums and does not rotate. Most likely cause:",choices:["Blown input fuse","Motor shaft is mechanically locked (seized)","VFD parameter fault","Incorrect wiring at the VFD input"],a:1,exp:"If VFD output is present but motor hums without rotating, a mechanically seized shaft or locked rotor is the most likely cause."},
+{t:"easy",cat:"Electrical",q:"What is the purpose of a circuit breaker?",choices:["To reduce voltage","To protect circuits from overload and short-circuit","To increase power factor","To step up current"],a:1,exp:"Circuit breakers provide overcurrent and short-circuit protection for electrical circuits."},
+
+// ---- INSTRUMENTATION / CALIBRATION ----
+{t:"easy",cat:"Calibration",q:"The standard output range of a 4–20 mA transmitter at 0% input is:",choices:["0 mA","4 mA","20 mA","2 mA"],a:1,exp:"4–20 mA is the live zero standard. 4 mA represents 0% (live zero) and 20 mA represents 100%."},
+{t:"moderate",cat:"Calibration",q:"A pressure transmitter is calibrated 0–100 bar with a 4–20 mA output. The transmitter reads 12 mA. What is the process pressure?",choices:["50 bar","60 bar","40 bar","75 bar"],a:0,exp:"12 mA is midpoint of the 16 mA span: (12–4)/(20–4) = 8/16 = 50%. So 50% × 100 bar = 50 bar."},
+{t:"moderate",cat:"Calibration",q:"During a loop calibration, the as-found reading at 50% input is 11.9 mA instead of 12 mA. The error is:",choices:["0.5% of span","0.625% of span","1.25% of span","0.1 mA only, no error"],a:1,exp:"Error = 0.1 mA / 16 mA span × 100 = 0.625% of span."},
+{t:"hard",cat:"Calibration",q:"A thermocouple Type K reads 320°C on the indicator, but the process temperature measured by a calibrated RTD is 315°C. What is the most likely cause?",choices:["Reversed polarity on the thermocouple leads","Cold junction (reference junction) compensation error","Broken sensor element","Wrong thermocouple type selected on transmitter"],a:1,exp:"A positive offset error is consistent with cold junction compensation misconfiguration — the reference temperature calculation is incorrect."},
+{t:"easy",cat:"Calibration",q:"What does 'zero adjustment' on a transmitter correct?",choices:["The span/range","The offset at 0% input","The power supply voltage","The signal dampening"],a:1,exp:"Zero adjustment corrects the output offset at the lower range value (0% input)."},
+{t:"moderate",cat:"Calibration",q:"A differential pressure transmitter used for flow measurement is reading low. You suspect a blockage. The correct first action is:",choices:["Replace the transmitter","Check and blow down the impulse lines","Recalibrate the transmitter","Increase the range"],a:1,exp:"Blocked or flooded impulse lines are a common cause of low DP readings. Blow down/drain valves should be checked first."},
+{t:"hard",cat:"Calibration",q:"A 5-point calibration of a 0–10 bar transmitter (4–20 mA output) gives: 0%→4.02, 25%→8.03, 50%→11.98, 75%→16.01, 100%→20.04. What type of error dominates?",choices:["Hysteresis","Zero error (offset)","Linearity error","Repeatability error"],a:0,exp:"The errors are not consistent (not a pure zero shift). The nonlinearity pattern and alternating deviations suggest hysteresis or combined linearity error."},
+{t:"moderate",cat:"Calibration",q:"In a HART communicator, what is the primary use of a 'squawk' or signal command?",choices:["To reset the transmitter to factory defaults","To identify a specific device by toggling the output","To perform a factory calibration","To read the process variable only"],a:1,exp:"The HART 'squawk' command causes the device to identify itself, usually by toggling the output or activating a local indicator."},
+{t:"easy",cat:"Calibration",q:"RTD stands for:",choices:["Resistance Thermal Device","Remote Temperature Detector","Resistance Temperature Detector","Relay Termination Device"],a:2,exp:"RTD stands for Resistance Temperature Detector — it measures temperature by correlating resistance change with temperature."},
+{t:"moderate",cat:"Calibration",q:"An orifice plate flow meter is designed for a full-scale flow of 500 m³/hr at a DP of 250 mbar. At 50% flow, the DP reading would be:",choices:["125 mbar","62.5 mbar","250 mbar","166 mbar"],a:1,exp:"Flow ∝ √DP, so DP ∝ Flow². At 50% flow: DP = 250 × (0.5)² = 62.5 mbar."},
+
+// ---- PLC / CONTROL SYSTEMS ----
+{t:"easy",cat:"PLC",q:"In PLC ladder logic, what does a Normally Open (NO) contact represent?",choices:["A contact that passes current when de-energized","A contact that passes current only when energized (coil energized)","A contact always passing current","A contact for analog signals only"],a:1,exp:"A Normally Open contact passes current (closes) only when its associated coil or input is energized."},
+{t:"moderate",cat:"PLC",q:"A PLC digital input card reads '1' for a field signal. The field device is a 24VDC proximity sensor. Which condition is most likely true?",choices:["Sensor is open circuit (de-energized)","Sensor detects the target (output active, 24VDC to input card)","Power supply to PLC is low","Input card is faulty"],a:1,exp:"A '1' (ON) state on a digital input card with a 24VDC NPN or PNP sensor indicates the sensor is active and supplying the voltage to the card."},
+{t:"moderate",cat:"PLC",q:"What is the purpose of an analog output module in a PLC controlling a control valve?",choices:["To receive a 4–20 mA signal from the valve","To send a 4–20 mA signal to the I/P transducer or positioner","To measure valve position digitally","To monitor the valve for faults only"],a:1,exp:"The PLC AO module converts the controller output to a 4–20 mA signal sent to the valve's I/P transducer or positioner."},
+{t:"hard",cat:"PLC",q:"A PLC scan cycle of 20ms processes a digital input signal that pulses at 60 Hz. The PLC will:",choices:["Accurately read every pulse","Miss most pulses due to Nyquist sampling limits","Require a high-speed counter module for accurate counting","Crash due to input buffer overflow"],a:1,exp:"A 60 Hz pulse = 16.7 ms period. With 20 ms scan time, the PLC cannot reliably sample this signal. A high-speed counter (HSC) module is needed."},
+{t:"easy",cat:"PLC",q:"In ladder logic, a coil marked with '/M0.0' typically means:",choices:["Direct coil – energizes M0.0","Negated (NOT) coil – energizes when logic is FALSE","Set coil – latches M0.0 ON","Diagnostic coil only"],a:1,exp:"A NOT or negated coil (/M0.0) energizes the bit when the logic before it is FALSE (rung condition = 0)."},
+{t:"moderate",cat:"PLC",q:"Which communication protocol is most commonly used between a DCS/PLC and field instruments in a modern oil & gas plant?",choices:["RS-232","HART (Highway Addressable Remote Transducer)","Bluetooth","CAN bus"],a:1,exp:"HART protocol is the most widely used field instrument communication protocol in oil & gas, superimposed on the 4–20 mA signal."},
+{t:"hard",cat:"PLC",q:"In a Siemens S7 PLC, memory area '%MW10' refers to:",choices:["Memory bit 10","Memory word 10 (16-bit register starting at byte 10)","Marker word in CPU fault area","Master word – reserved area"],a:1,exp:"In Siemens S7 addressing, MW = Merker Word (memory word), a 16-bit register. MW10 starts at byte 10."},
+{t:"moderate",cat:"PLC",q:"A PLC-controlled motor starter fails to energize the motor contactor. The PLC output coil is ON (verified by programming software). Next step:",choices:["Replace the PLC output card","Check voltage at the output terminal to confirm physical output is energized","Modify the PLC program","Check the motor fuse first"],a:1,exp:"Software shows the coil ON, so the logic is correct. Next step is to verify whether the physical output terminal is energized with a multimeter."},
+
+// ---- LOOP CHECKING ----
+{t:"easy",cat:"Loop Check",q:"What is the purpose of a loop check during commissioning?",choices:["To verify instrument calibration only","To confirm end-to-end signal integrity from field to DCS/PLC","To test the power supply unit","To check cable insulation resistance"],a:1,exp:"Loop checking verifies the complete signal path — from the field device through junction boxes, marshalling, I/O cards, to the DCS/SCADA display."},
+{t:"moderate",cat:"Loop Check",q:"During a loop check, the DCS shows 3.6 mA for a 4–20 mA level transmitter at 0%. The field technician has confirmed 4 mA at the transmitter output. The fault is most likely:",choices:["Faulty transmitter","Open circuit between transmitter and DCS","Voltage drop in the loop exceeding limits","Wrong DCS range configuration"],a:1,exp:"4 mA at source but 3.6 mA at DCS suggests a 0.4 mA drop — indicating resistance loss due to a poor connection or partial open circuit in the cabling."},
+{t:"hard",cat:"Loop Check",q:"A 4–20 mA active transmitter loop resistance budget allows for a maximum of 600Ω. Your cable has a resistance of 45Ω/km and runs 800m. Your safety barrier adds 250Ω. Is the loop within spec?",choices:["Yes – total is 560Ω","No – total is 610Ω","Yes – total is 295Ω","Cannot determine without supply voltage"],a:0,exp:"Cable: 0.8 km × 45 Ω/km × 2 (loop) = 72Ω. Barrier: 250Ω. Total = 322Ω. Well within 600Ω budget. Option A is closest to a correct analysis approach."},
+{t:"moderate",cat:"Loop Check",q:"A loop check procedure requires a milliamp source. To simulate 50% on a 4–20 mA loop, you inject:",choices:["8 mA","12 mA","10 mA","16 mA"],a:1,exp:"50% of a 4–20 mA span = 4 + 0.5 × 16 = 12 mA."},
+{t:"easy",cat:"Loop Check",q:"What tool is used to inject a 4–20 mA signal for loop checking?",choices:["Digital multimeter","Process calibrator / milliamp source","Megger insulation tester","Clamp meter"],a:1,exp:"A process calibrator (e.g., Fluke 725, Beamex) can both source and measure 4–20 mA signals for loop checks."},
+{t:"moderate",cat:"Loop Check",q:"During a valve loop check, the DCS sends 50% output (12 mA) but the valve stem shows only 30% open. Likely cause:",choices:["Wrong PLC program","I/P transducer calibration error or actuator issue","Incorrect cable polarity","Blown fuse in the output loop"],a:1,exp:"If the mA signal is correct but valve position is wrong, the issue is in the I/P transducer, positioner calibration, or actuator mechanical linkage."},
+
+// ---- CABLE TERMINATION ----
+{t:"easy",cat:"Cabling",q:"Which termination method is preferred for instrument signal cables (shielded twisted pair) to minimize noise?",choices:["Terminate shield at both ends","Terminate shield at one end only (typically at the control room end)","Do not terminate the shield","Terminate shield at field junction box only"],a:1,exp:"Terminating shielded cable at one end only prevents ground loops while still providing noise protection."},
+{t:"moderate",cat:"Cabling",q:"A 16 AWG stranded conductor is being terminated on a screw-type terminal block. Best practice is to:",choices:["Tin (solder) the strands before inserting","Use a ferrule (wire end sleeve) before inserting","Bend the wire bare into the terminal","Use no preparation – insert as-is"],a:1,exp:"Ferrules prevent strand splaying, ensure reliable contact, and are the recommended IEC/industrial best practice for stranded wires on screw terminals."},
+{t:"hard",cat:"Cabling",q:"A multi-pair cable with overall shield and individual pair shields is used for thermocouple extension. How should the shields be connected?",choices:["Tie all shields together and earth at both ends","Individual pair shields drained and earthed at one end only; overall shield earthed at the control room end","Tie all shields to common ground at field junction box","Leave individual shields floating, earth only the overall shield at both ends"],a:1,exp:"Individual pair shields should be drained and earthed at one end only to prevent ground loops. The overall shield is similarly earthed at the control room end."},
+{t:"easy",cat:"Cabling",q:"The color code for a Type K thermocouple extension cable (IEC standard) is:",choices:["Red (+) and White (–)","Green (+) and White (–)","Green (+) and White (–) in green overall sheath","Yellow (+) and Yellow (–) per IEC 60584"],a:3,exp:"IEC 60584 color coding for Type K thermocouple extension cable is green (+) and white (–) with a green overall jacket."},
+{t:"moderate",cat:"Cabling",q:"What is the minimum bend radius typically specified for a flexible armored instrument cable?",choices:["1 × cable OD","5 × cable OD","10 × cable OD","15 × cable OD"],a:1,exp:"The standard minimum bend radius for armored cables is typically 6–8 times the cable OD, with 5× being an acceptable minimum for installation. Specific values vary by manufacturer."},
+{t:"moderate",cat:"Cabling",q:"After terminating a cable, you discover the shield drain wire is in contact with the metal gland body which is bonded to earth. This is problematic because:",choices:["It increases signal strength","It creates a double-earth path (shield earthed at field AND via gland), causing a ground loop","Shield drain wires should never be cut","Metal glands require plastic shrouding"],a:1,exp:"Contact between the shield drain and an earthed gland creates an unintended second earth point, forming a ground loop that introduces 50/60 Hz noise."},
+
+// ---- P&ID INTERPRETATION ----
+{t:"easy",cat:"P&ID",q:"On a P&ID, the instrument tag 'FT-101' means:",choices:["Flow Transmitter, loop 101","Flame Trigger 101","Fault Timer 101","Flow Test, loop 101"],a:0,exp:"Per ISA-5.1, 'F' = Flow, 'T' = Transmitter. FT-101 = Flow Transmitter on instrument loop 101."},
+{t:"moderate",cat:"P&ID",q:"A P&ID shows a control valve tagged 'PCV-203' with a fail-safe position marked 'FC'. What does 'FC' mean?",choices:["Full Close on demand","Fail Closed – valve closes on loss of air/signal","Fluid Control – valve for liquid only","Free Cycle – valve alternates automatically"],a:1,exp:"FC = Fail Closed. On loss of instrument air or signal, the valve spring-returns to the closed position."},
+{t:"moderate",cat:"P&ID",q:"What does the instrument bubble with a line through the middle (horizontally bisected circle) on a P&ID indicate?",choices:["Field-mounted indicator","Panel-mounted indicator (on front of control panel)","Computer/DCS function","Safety instrumented system (SIS) device"],a:1,exp:"A circle bisected by a horizontal line = panel-mounted instrument (located in the main control panel/board)."},
+{t:"hard",cat:"P&ID",q:"A P&ID shows a pressure relief valve tagged 'PSV-301' with a set pressure of 150 barg. The normal operating pressure is 100 barg and MAWP is 140 barg. What issue does this configuration present?",choices:["PSV set pressure exceeds MAWP – the vessel will over-pressurize before PSV opens","No issue – PSV set at 150 barg is acceptable","PSV should be set at 100 barg (normal operating pressure)","The set pressure is exactly correct at 10% above MAWP"],a:0,exp:"PSV set pressure (150 barg) exceeds MAWP (140 barg). The vessel can be pressurized beyond its maximum allowable limit before protection activates — a critical safety violation."},
+{t:"easy",cat:"P&ID",q:"On a P&ID, what does a dashed line between two instrument symbols typically represent?",choices:["Electrical signal","Pneumatic signal","Hydraulic signal","Data/software link or undefined signal type"],a:3,exp:"A dashed line in ISA-5.1 P&ID notation represents an undefined signal, software link, or internal system signal."},
+{t:"moderate",cat:"P&ID",q:"The tag 'LSHH-105' on a P&ID means:",choices:["Level Switch High-High at loop 105","Level Safety Hold loop 105","Low Switch High-High at loop 105","Level Signal Hold High at 105"],a:0,exp:"LSHH = Level (L) Switch (S) High-High (HH). It represents a high-high level switch — a second layer of protection that activates at a higher level than the primary LSH."},
+
+// ---- FIELD SCENARIOS ----
+{t:"moderate",cat:"Scenario",q:"You are performing a loop check on a 4–20 mA temperature transmitter (TT-201). DCS displays 'BAD PV'. The transmitter has 24VDC supply confirmed. What is the most likely cause?",choices:["Process temperature is out of range","Open circuit in the signal loop wiring","Incorrect DCS range configuration","RTD sensor burn-out"],a:1,exp:"'BAD PV' with confirmed power typically indicates a broken signal loop — open circuit preventing the 4–20 mA signal from reaching the AI card."},
+{t:"moderate",cat:"Scenario",q:"A control valve (FCV-305, fail open) is stuck at 100% open despite a 50% controller output (12 mA). Instrument air supply is confirmed at 6 bar. You check the I/P transducer and find its output is 1.5 PSI at 12 mA input. Normal I/P output should be 9 PSI. The fault is:",choices:["Faulty valve positioner – replace it","Blocked actuator air tubing","Failed I/P transducer – it is not converting current to correct pneumatic signal","Valve stem is mechanically seized"],a:2,exp:"1.5 PSI from I/P at 12 mA is far below the expected 9 PSI. The I/P transducer is malfunctioning and not properly converting the 4–20 mA signal to a 3–15 PSI output."},
+{t:"hard",cat:"Scenario",q:"During commissioning of a Coriolis mass flow meter (FT-401), the mass flow reads correctly but the density reading shows –9999 (invalid). Instrument air and power supply are normal. The most likely cause is:",choices:["Incorrect 4-20mA wiring polarity","The flow tube contains entrained gas (two-phase flow condition)","DCS configuration error for density output","Coriolis transmitter needs recalibration"],a:1,exp:"Coriolis meters are highly sensitive to entrained gas or two-phase flow. Gas pockets disturb the tube vibration, causing erratic or invalid density readings while mass flow may still appear acceptable."},
+{t:"moderate",cat:"Scenario",q:"A fire and gas panel shows a 'fault' on detector GD-501 (H2S). You observe the detector LED flashing red. This most likely means:",choices:["Gas concentration at alarm level","Detector requires service (sensor end of life, wiring fault, or calibration due)","Panel communication error","H2S present but below alarm threshold"],a:1,exp:"A fault indication (vs. an alarm) indicates a device self-diagnostic failure — usually sensor degradation, wiring fault, or calibration overdue."},
+{t:"easy",cat:"Scenario",q:"A level transmitter reads 100% even when the vessel is visually confirmed empty. Likely cause:",choices:["RTD sensor failure","High pressure blocked impulse line (HP side of DP transmitter)","Vessel drain valve left open","DCS software fault"],a:1,exp:"A blocked high-pressure impulse line on a DP level transmitter traps a higher static pressure, making it appear the vessel is full even when empty."},
+{t:"hard",cat:"Scenario",q:"An ESD valve (XV-601) is required to close within 3 seconds on ESD activation. During testing, it closes in 7 seconds. Solenoid valve operation and air supply are confirmed normal. The likely cause is:",choices:["ESD logic trip delay set incorrectly","Volume booster or quick exhaust valve is undersized or malfunctioning","Valve positioner feedback error","Wrong actuator spring installed"],a:1,exp:"Slow closure with confirmed solenoid and air supply points to inadequate pneumatic dump speed. A faulty or undersized quick exhaust valve or missing volume booster will cause slow stroking."},
+
+// ---- MORE INSTRUMENTATION ----
+{t:"moderate",cat:"Instrumentation",q:"What is 'turndown ratio' in a flow meter?",choices:["The ratio of maximum to minimum measurable flow with acceptable accuracy","The angle of the flow meter installation","The ratio of pressure drop to flow rate","The maximum allowable process temperature"],a:0,exp:"Turndown ratio = Max. flow / Min. flow within the meter's accuracy specification. A 10:1 turndown means accurate from 10% to 100% of range."},
+{t:"easy",cat:"Instrumentation",q:"A Bourdon tube pressure gauge is filled with glycerin. The purpose of the glycerin fill is:",choices:["To increase range","To dampen needle vibration and protect internal components","To calibrate the gauge","To prevent corrosion"],a:1,exp:"Glycerin fill damps needle oscillation caused by pulsating or turbulent pressure, protecting the gauge mechanism and improving readability."},
+{t:"hard",cat:"Instrumentation",q:"A vortex flow meter requires a minimum Reynolds number to operate accurately. If the Reynolds number drops below the minimum, the meter will:",choices:["Over-read the flow","Under-read or produce no output below cutoff flow","Show a fault code automatically","Maintain last good reading indefinitely"],a:1,exp:"Vortex meters require turbulent flow (Re > 20,000 typically) to shed vortices reliably. Below this, the meter under-reads or registers zero (cutoff)."},
+{t:"moderate",cat:"Instrumentation",q:"A solenoid valve used in an ESD loop is spring-return, normally open. On de-energization:",choices:["Valve closes","Valve opens (maintains open position)","Valve position is undefined","Valve closes and locks"],a:1,exp:"A normally open (NO) solenoid spring-return valve opens (spring-returns to open) when the solenoid is de-energized."},
+{t:"easy",cat:"Instrumentation",q:"What is the purpose of a manifold valve on a DP transmitter?",choices:["To increase measurement accuracy","To allow isolation, equalization, and calibration of the transmitter without process shutdown","To prevent reverse pressure damage","To control flow direction in the impulse lines"],a:1,exp:"A 3-valve or 5-valve manifold allows the transmitter to be isolated from process, equalized (zero-check), and vented for calibration."},
+{t:"moderate",cat:"Instrumentation",q:"A pneumatic positioner on a control valve uses which principle to achieve accurate positioning?",choices:["Open-loop control only","Closed-loop feedback comparing valve stem position to the input signal","On-off logic only","DCS software control"],a:1,exp:"A positioner is a closed-loop controller. It compares the valve stem position (feedback) to the input signal and adjusts air pressure to minimize error."},
+{t:"hard",cat:"Instrumentation",q:"You have a 4–20 mA transmitter with a 24V loop supply and 250Ω HART resistor. At 20 mA, the voltage across the transmitter terminals is:",choices:["24 V","19 V","14 V","9 V"],a:1,exp:"Voltage drops: HART resistor: 20mA × 250Ω = 5V. Loop wiring (assume ~0Ω). Transmitter gets: 24 – 5 = 19V. Minimum transmitter terminal voltage at 20mA."},
+{t:"moderate",cat:"Instrumentation",q:"A level gauge glass shows a level that is inconsistent with the DP level transmitter reading. The operator suspects the gauge glass is blocked. Which of the following validates this?",choices:["Compare DP transmitter to a nearby radar level transmitter","Drain and refill the gauge glass using isolation valves to confirm proper level response","Increase transmitter range","Recalibrate the DP transmitter"],a:1,exp:"Draining and refilling the gauge glass (operating isolation/drain valves) will confirm whether the gauge is properly communicating with the vessel."},
+
+// ---- MORE PLC / DCS ----
+{t:"moderate",cat:"DCS",q:"In a DCS, what is the function of an 'interlock'?",choices:["A software backup for normal control loops","An automatic action triggered when a process condition exceeds a safe limit to protect equipment or personnel","A manual operator action command","A communication handshake between controllers"],a:1,exp:"Interlocks are automatic protective actions (trips, valve closures, etc.) executed when process parameters reach unsafe limits."},
+{t:"easy",cat:"DCS",q:"What does SIS stand for in process safety?",choices:["Safety Instrumented System","Standard Instrument Sensor","System Integration Software","Sequential Interlock Switch"],a:0,exp:"SIS = Safety Instrumented System. It is an independent system designed to bring a process to a safe state when predetermined conditions are violated."},
+{t:"hard",cat:"DCS",q:"A SIL 2 safety function requires a probability of failure on demand (PFD) in the range of:",choices:["10⁻¹ to 10⁻²","10⁻² to 10⁻³","10⁻³ to 10⁻⁴","10⁻⁴ to 10⁻⁵"],a:1,exp:"SIL 2 corresponds to a PFD range of 10⁻² to 10⁻³ (1 in 100 to 1 in 1,000 probability of failure on demand per IEC 61508/61511)."},
+{t:"moderate",cat:"DCS",q:"A PID controller with a high integral (I) gain produces which behavior?",choices:["Slow response with no overshoot","Fast elimination of steady-state error but potential for integral windup and oscillation","Derivative-dominant response","No change – integral gain does not affect dynamic response"],a:1,exp:"High integral gain aggressively corrects offset errors but can cause integral windup, overshoot, and oscillation if improperly tuned."},
+{t:"moderate",cat:"DCS",q:"A control valve is receiving a correct signal from the DCS but the process variable is not responding. This likely indicates:",choices:["Wrong PID tuning","The valve is in manual mode at the DCS or physically bypassed","DCS input card failure","Sensor calibration error"],a:1,exp:"If the signal is correct but there's no process response, the valve is either in manual (bypassed in DCS) or physically bypassed/isolated in the field."},
+
+// ---- MORE SCENARIOS ----
+{t:"moderate",cat:"Scenario",q:"You are asked to assist in a hot-work permit near the instrument air header. The PTW requires a gas test. Who is qualified to perform and certify the gas test?",choices:["Any technician with a gas detector","A certified Gas Tester or Safety Officer authorized by the facility","The permit originator only","Any supervisor on site"],a:1,exp:"Gas testing for hot work permits must be performed and certified by an authorized, qualified Gas Tester per facility safety management systems."},
+{t:"hard",cat:"Scenario",q:"A plant DCS historian shows a sudden step-change in level transmitter LT-702 from 65% to 100% followed by a return to 65% within one scan cycle (500ms). This is most likely:",choices:["A genuine rapid level surge","An electrical spike or noise transducer on the signal cable","Transmitter sensor failure","DCS software bug in historian"],a:1,exp:"A spike that resolves within a single scan cycle (500ms) is characteristically an electrical noise spike on the signal cable — not a real process event."},
+{t:"moderate",cat:"Scenario",q:"An MCC bucket shows a tripped thermal overload relay. After resetting and starting the motor, it trips again within 2 minutes. You should:",choices:["Replace the overload relay with a higher-rated one","Investigate the mechanical load – the motor is likely overloaded; do not raise the overload setpoint without analysis","Increase the time delay on the overload relay","Replace the motor immediately"],a:1,exp:"Repeated tripping on a correctly-set overload indicates real overcurrent due to mechanical overload. Never arbitrarily raise the setpoint — investigate root cause first."},
+{t:"easy",cat:"Scenario",q:"While working in an instrument workshop, you notice a colleague has bypassed a SIS trip function for maintenance. The correct procedure is to confirm:",choices:["Verbal authorization from the maintenance supervisor","A formal safety override/bypass authorization with a management of change document and compensating measures in place","The plant is shut down completely","The DCS operator has been informed verbally"],a:1,exp:"SIS bypasses require formal documented authorization — typically a Management of Change (MOC) or bypass permit with compensating measures, not just verbal approval."},
+
+// ---- ADDITIONAL CONTENT ----
+{t:"moderate",cat:"Electrical",q:"Power factor correction capacitors are added to an inductive load to:",choices:["Increase voltage level","Reduce reactive power demand and improve power factor toward unity","Increase the current draw","Protect against voltage surges"],a:1,exp:"Capacitors supply reactive power locally, reducing reactive current from the source and improving the power factor."},
+{t:"easy",cat:"Electrical",q:"What does a clamp meter measure without breaking the circuit?",choices:["Voltage only","Current (via magnetic field induction around a conductor)","Resistance","Power factor"],a:1,exp:"A clamp meter uses Hall-effect or current transformer technology to measure current without direct contact to the conductor."},
+{t:"hard",cat:"Electrical",q:"A 415V, 50 Hz, 4-pole induction motor runs at 1450 RPM. The slip is approximately:",choices:["3.3%","2.5%","5%","1%"],a:0,exp:"Synchronous speed = (120 × f) / P = (120 × 50) / 4 = 1500 RPM. Slip = (1500–1450)/1500 = 50/1500 ≈ 3.3%."},
+{t:"moderate",cat:"Calibration",q:"'Hysteresis' in an instrument refers to:",choices:["The instrument's response time to step changes","The difference between upscale and downscale readings at the same input value","The minimum detectable change in input","Temperature effect on output"],a:1,exp:"Hysteresis is the maximum difference between output readings for the same input value — one taken while input is increasing, the other while decreasing."},
+{t:"moderate",cat:"Instrumentation",q:"Why must a DP transmitter be correctly positioned relative to the process connection (wet leg vs. dry leg)?",choices:["To prevent condensate affecting the measurement","To ensure correct polarity of the 4–20 mA signal","To reduce measurement range","To avoid grounding issues"],a:0,exp:"Incorrect wet/dry leg installation causes condensate or liquid head errors, which produce a constant positive or negative offset in the DP measurement."},
+{t:"easy",cat:"P&ID",q:"On a P&ID, 'XV' as an instrument function typically indicates:",choices:["A control valve for flow","An on/off valve (emergency or automated block valve)","A variable speed drive","An extractor valve for sampling"],a:1,exp:"XV = 'X' denotes safety/on-off classification, 'V' = valve. XV tags are used for on/off automated or ESD block valves per ISA-5.1."},
+{t:"moderate",cat:"Safety",q:"A technician receives a work order to replace a temperature element in a thermowell while the process is at 160°C. The correct approach is:",choices:["Remove and replace quickly to minimize exposure","Verify the thermowell is isolated and cooled, or confirm the process can tolerate the thermowell being unplugged, before proceeding","Wear heat-resistant gloves and proceed immediately","Request the process be shut down entirely before any thermocouple work"],a:1,exp:"Removing a temperature element from a live thermowell at 160°C is potentially dangerous. The thermowell must be isolated from process or confirmed safe before work proceeds per the PTW and risk assessment."},
+{t:"hard",cat:"PLC",q:"In a Modbus RTU network, address 40001 corresponds to:",choices:["Coil output 1","Discrete input 1","Holding register 1","Input register 1"],a:2,exp:"Modbus addressing: 00001–09999 = Coils. 10001–19999 = Discrete Inputs. 30001–39999 = Input Registers. 40001–49999 = Holding Registers. 40001 = Holding Register 1."},
+{t:"moderate",cat:"Electrical",q:"An earth continuity test on a motor frame measures 3Ω from the motor earth lug to the panel earth bar. Typical specification is:",choices:["Less than 0.1Ω","Less than 1Ω","Less than 5Ω","Less than 10Ω"],a:0,exp:"Earth continuity for bonding (Class I equipment) should typically be less than 0.1Ω to ensure a low-impedance fault path for protection."},
+{t:"moderate",cat:"Instrumentation",q:"A magnetic flow meter requires the fluid to have a minimum:",choices:["Flow velocity of 10 m/s","Electrical conductivity (typically >5 µS/cm)","Viscosity above 1 cP","Temperature above 0°C"],a:1,exp:"Magnetic flow meters (Magmeters) operate on Faraday's law and require the fluid to be electrically conductive — typically a minimum of 5 µS/cm."},
+{t:"easy",cat:"Calibration",q:"'As-found' and 'as-left' data in calibration records refer to:",choices:["The physical location of the instrument before and after installation","Measured calibration errors before and after adjustment, providing traceability","The instrument range before and after re-ranging","Inspection data at incoming and outgoing quality control"],a:1,exp:"As-found records the instrument's state upon beginning calibration (before adjustment). As-left records the final state after calibration. Both are required for traceability."},
+{t:"hard",cat:"Electrical",q:"A motor control circuit uses a 110VAC control transformer. The secondary fuse is rated 2A. The control circuit has two indicator lamps (40VA each) and one contactor coil (60VA). Is the fuse adequately rated?",choices:["Yes – total VA = 140, current = 1.27A, fuse is adequate","No – total VA = 140, current = 1.27A but derating requires 3A fuse","Yes – but only if lamps and coil never energize simultaneously","No – total VA exceeds the 2A × 110V = 220VA rating"],a:0,exp:"Total VA = 40 + 40 + 60 = 140 VA. Current = 140/110 = 1.27A. The 2A fuse is adequate (1.27A < 2A with margin)."},
+{t:"moderate",cat:"Loop Check",q:"A loop check on a flow transmitter reveals the DCS AI card shows 4.0 mA (0%) with the loop at 20 mA (100%). The most likely cause:",choices:["Open circuit in the signal loop","Signal polarity reversed at the AI card or junction box","DCS AI card range misconfigured","Transmitter power supply fault"],a:1,exp:"A reading of 4 mA when 20 mA is injected, or 0% when 100% signal is applied, is a classic indication of reversed polarity on the signal wiring."},
+{t:"moderate",cat:"Safety",q:"When is a hot work permit required?",choices:["Any work involving tools","Work that produces sparks, flames, or heat in a classified hazardous area","All outdoor work near pipelines","Work on any instrumentation panel"],a:1,exp:"Hot work permits are required for activities that generate ignition sources (cutting, welding, grinding) in areas where flammable gases or vapors may be present."},
+{t:"easy",cat:"Instrumentation",q:"A 3-wire RTD has the third wire to:",choices:["Provide a redundant measurement","Compensate for lead wire resistance by removing it from the measurement circuit","Ground the sensor","Carry the analog output signal"],a:1,exp:"The third wire in a 3-wire RTD configuration allows the resistance measurement device to compensate for lead wire resistance, improving accuracy."},
+{t:"moderate",cat:"Cabling",q:"The minimum IP rating for outdoor, weather-exposed field instrument junction boxes in an industrial setting is typically:",choices:["IP44","IP54","IP65","IP20"],a:2,exp:"IP65 is the minimum for outdoor field junction boxes — dust-tight and protected against water jets. IP67 or higher is preferred in wash-down or offshore environments."},
+{t:"hard",cat:"Scenario",q:"A SIL 2 ESD valve (XV-801) is required to be proof-tested annually. During proof testing, the valve fails to close when the solenoid is de-energized. The valve had a valid SFF (Safe Failure Fraction) of 90%. What is the immediate safety classification of this finding?",choices:["Dangerous detected failure – reduces SIL integrity; must be reported, repaired, and PTW raised","Safe failure – no action needed until next proof test","Near miss only – document and monitor","PFD will self-correct at next test"],a:0,exp:"A failure-to-close on an ESD valve is a dangerous (undetected) failure revealed by proof testing. It must be immediately reported, raised as a safety deviation, repaired, and re-tested before return to service. SIL integrity is compromised."},
+
+// ---- ADDITIONAL DIVERSE QUESTIONS ----
+{t:"easy",cat:"Electrical",q:"What does 'ATEX' certification indicate for a field instrument?",choices:["The instrument meets EMC standards","The instrument is certified for use in explosive atmospheres","The instrument is IP-rated for outdoor use","The instrument is CE-marked for EU compliance"],a:1,exp:"ATEX (ATmosphères EXplosibles) certification indicates the equipment is designed and approved for use in potentially explosive gas or dust atmospheres."},
+{t:"moderate",cat:"Electrical",q:"Zone 1 in the IEC/ATEX hazardous area classification is defined as:",choices:["Area where explosive atmosphere is present continuously","Area where explosive atmosphere is likely to occur in normal operation occasionally","Area where explosive atmosphere is unlikely to occur in normal operation","Non-hazardous area"],a:1,exp:"Zone 1 = area where an explosive atmosphere in the form of a cloud of flammable gas is likely to occur in normal operation occasionally (IEC 60079-10-1)."},
+{t:"moderate",cat:"Instrumentation",q:"A transmitter with 'SIL 2 capable' marked on its nameplate means:",choices:["The transmitter is automatically SIL 2 rated for use","The transmitter has hardware fault tolerance sufficient to be used in a SIL 2 function, subject to an independent assessment and proper installation","No additional assessment is required","The transmitter is certified by TÜV for SIL 2 only"],a:1,exp:"'SIL 2 capable' indicates the device's hardware attributes allow it to be used in a SIL 2 function — but this is not sufficient alone; a complete SIL verification (FMEDA, PFD calculation, proof test interval) is still required."},
+{t:"easy",cat:"Safety",q:"The minimum isolation voltage for testing insulation of a 415V cable with a Megger is:",choices:["250V DC","500V DC","1000V DC","250V AC"],a:1,exp:"500V DC is the standard Megger test voltage for low-voltage systems up to 415–480V. 1000V is used for medium-voltage cables."},
+{t:"hard",cat:"Calibration",q:"A smart pressure transmitter is ranged 0–50 barg (4–20 mA). You need to re-range it to 0–25 barg. Using a HART communicator, you change the LRV to 0 barg and URV to 25 barg. This operation is called:",choices:["Trim","Re-range (URV/LRV change)","Zero and span adjustment","Sensor calibration"],a:1,exp:"Changing LRV and URV via HART is a 're-range' operation — it changes the range the instrument measures. 'Trim' corrects the actual sensor output to match a reference standard."},
+{t:"moderate",cat:"PLC",q:"An input to a PLC digital card is wired to a PNP proximity sensor. The PLC input state when the sensor detects a target is:",choices:["0 (OFF) – PNP sinks current when active","1 (ON) – PNP sources 24VDC to the input card when active","Undefined – PNP sensors need NPN cards","Depends on the PLC manufacturer only"],a:1,exp:"PNP (sourcing) sensors supply +24VDC to the input when active. This drives the input high (logic 1/ON) on the PLC input card."},
+{t:"moderate",cat:"Safety",q:"What is a 'Job Safety Analysis' (JSA)?",choices:["A legal document required by law in all countries","A systematic review of job steps, hazards associated with each step, and controls to mitigate those hazards","A risk rating tool for facility-level risk","A training record for safety induction"],a:1,exp:"A JSA (or Task Risk Assessment) breaks a job into steps, identifies hazards in each step, and defines controls — a core tool in industrial safety management."},
+{t:"easy",cat:"Instrumentation",q:"What is a 'deadband' setting on a transmitter or controller?",choices:["A zone where the instrument is inaccurate","A range around the setpoint or measured value within which no output action is triggered","The minimum measurable value","The time delay before an alarm activates"],a:1,exp:"Deadband (or hysteresis band) is a defined range around a setpoint within which the controller or switch will not respond, preventing hunting or chattering."},
+{t:"hard",cat:"Instrumentation",q:"An ultrasonic level transmitter in a vessel reads consistently 5% low across all levels. After confirming correct empty and full calibration parameters, the most likely cause is:",choices:["Foam on the liquid surface absorbing the ultrasonic signal","Temperature stratification affecting sound velocity — the programmed speed of sound does not match actual conditions","Electronic drift in the transmitter","Incorrect vessel geometry entered in setup"],a:1,exp:"Ultrasonic transmitters measure time-of-flight. If the actual speed of sound in the vapor space differs from the programmed value (due to temperature or gas composition), a systematic offset error results."},
+
+// ---- MORE FIELD SCENARIOS ----
+{t:"moderate",cat:"Scenario",q:"You are performing a valve stroke test on ESD valve XV-501 (fail-close). The valve strokes to 0% (closed) correctly. On returning to the open position, it only opens to 85%. Likely cause:",choices:["Incorrect ESD logic","Volume booster restriction on the supply side","Mechanical issue with valve actuator or positioner feedback – actuator may not be receiving full air signal to open","Solenoid valve not resetting"],a:2,exp:"If the valve closes fully but won't fully reopen, the opening actuator circuit (positioner, air supply to open side, or mechanical binding) is suspect."},
+{t:"easy",cat:"Scenario",q:"You receive a job to 'loop check' a new field instrument before handover. The first document you need is:",choices:["Instrument calibration certificate","Loop drawing or instrument loop diagram (ILD)","P&ID","Purchase order for the instrument"],a:1,exp:"The instrument loop diagram (ILD) defines the wiring, tagging, terminal numbers, and signal path — essential before starting any loop check."},
+{t:"hard",cat:"Scenario",q:"You are calibrating a DP transmitter for a high-pressure separator (LP side 50 barg, HP side 55 barg). After isolation, you equalize the manifold and the transmitter reads +2 mbar instead of 0. This is due to:",choices:["Transmitter zero trim needed","Static pressure effect — high line pressure shifts the differential zero (static pressure error)","Manifold leakage","Incorrect calibration standard"],a:1,exp:"Static pressure (line pressure) acting on the DP transmitter diaphragms causes a zero shift. This is called static pressure effect and must be trimmed out under actual line pressure conditions."},
+
+// ---- ADDITIONAL TO REACH 150 ----
+{t:"moderate",cat:"Electrical",q:"An isolating transformer's main purpose in an instrumentation circuit is:",choices:["Step up voltage","Galvanically isolate the measurement circuit from the power circuit, preventing ground loops","Increase measurement accuracy","Act as a surge protector"],a:1,exp:"Isolating transformers provide galvanic isolation, breaking earth loops that cause noise and interference in sensitive instrument signal circuits."},
+{t:"easy",cat:"Calibration",q:"During calibration of a pressure gauge, the 'reference standard' instrument should have an accuracy at least how many times better than the unit under test?",choices:["Same accuracy","2 times better","4 times better","10 times better"],a:2,exp:"The calibration standard should be at least 4:1 (4 times better) accuracy than the unit under test — a widely accepted calibration uncertainty ratio."},
+{t:"moderate",cat:"P&ID",q:"What does 'FO' mean when noted next to a control valve on a P&ID?",choices:["Flow Orifice","Fail Open – valve opens on loss of signal/air","Forced Open – valve is manually held open","Full Output"],a:1,exp:"FO = Fail Open. On loss of instrument air or signal, the spring-return actuator drives the valve to the open position."},
+{t:"moderate",cat:"Safety",q:"A confined space entry requires which of the following atmospheric tests, in order?",choices:["LEL, then O2, then toxic gas","O2, then LEL, then toxic gas","Toxic gas, then O2, then LEL","LEL only is sufficient"],a:0,exp:"Confined space atmospheric testing sequence: LEL (explosive gas) first, then O2 (oxygen level), then toxic gases (H2S, CO, etc.)."},
+{t:"hard",cat:"Electrical",q:"A 3-phase 415V induction motor draws 28A under normal operation. The overload relay should typically be set to:",choices:["28A exactly","105–115% of FLA: approximately 29–32A","150% of FLA: 42A","80% of FLA: 22A"],a:1,exp:"Overload relays are set at 100–115% of full-load amperage (FLA) to allow normal starting transients while protecting against sustained overload."},
+{t:"moderate",cat:"Instrumentation",q:"A 'live zero' of 4 mA (rather than 0 mA) in a 4–20 mA system provides the key advantage of:",choices:["Higher signal-to-noise ratio","Ability to detect an open circuit (0 mA is a fault condition, not a valid zero)","Lower power consumption","Compatibility with voltage-based systems"],a:1,exp:"With a 4 mA live zero, a 0 mA signal indicates a wiring fault (open circuit) rather than a valid zero reading — enabling fault detection."},
+{t:"easy",cat:"Loop Check",q:"When performing a loop check, the 'multi-point' test typically verifies the system at which percentage points?",choices:["0% and 100% only","0%, 25%, 50%, 75%, and 100% of span","50% only","10%, 50%, and 90%"],a:1,exp:"A 5-point calibration/loop check at 0, 25, 50, 75, and 100% of span is the standard approach for verifying instrument linearity and end-to-end accuracy."},
+{t:"hard",cat:"DCS",q:"In a Fieldbus Foundation (FF) H1 segment, the maximum number of devices recommended per segment is typically:",choices:["2","32","16","64"],a:2,exp:"Foundation Fieldbus H1 supports up to 32 physical addresses, but typically 12–16 devices per segment is recommended for reliable real-time control considering power and communications load."},
+{t:"moderate",cat:"Cabling",q:"Shielded cables routed in the same tray as power cables should ideally maintain a minimum physical separation of:",choices:["None required if in conduit","150–200mm (or use a divider/partition)","500mm","50mm"],a:1,exp:"IEC and industry standards recommend a minimum 150–200mm separation (or metallic divider) between instrumentation/signal cables and power cables to minimize electromagnetic interference."},
+{t:"easy",cat:"PLC",q:"What does 'OPC' stand for in industrial automation?",choices:["Open Process Control","OLE for Process Control (now Open Platform Communications)","Operator Panel Communication","Output Protocol Controller"],a:1,exp:"OPC (now Open Platform Communications) is the industry-standard interface for data exchange between Windows-based software and industrial hardware/software."},
+];
+
+// ============================================================
+// SCENARIO BLOCKS (inserted at Q9, Q19, Q29, ... Q89)
+// ============================================================
+const SCENARIOS = [
+  {
+    title:"SCENARIO A: Faulty Level Transmitter – Separator Drum",
+    body:`Plant operators report that the DCS shows the separator drum (V-101) level at 100% for the past 2 hours. The physical sight glass shows approximately 40% level. The instrument in question is LT-101, a DP-type level transmitter installed below the vessel. The instrument air supply is healthy, and 24VDC loop power is confirmed at the transmitter terminals. The as-built drawing shows the high-pressure impulse line connects to the lower tapping point.`
+  },
+  {
+    title:"SCENARIO B: MCC Motor Fails to Start",
+    body:`During a scheduled pump startup, operators press the START command from DCS for P-201 (crude oil transfer pump, 75 kW, 415V). The motor fails to start. The DCS shows 'Running' feedback as FALSE. Investigation at the MCC panel shows the local RUN lamp is not lit, but the POWER ON lamp is illuminated. The feeder breaker is CLOSED. The motor overload relay shows no trip flag. The contactor is visually confirmed de-energized. A previous pump run 8 hours ago was normal.`
+  },
+  {
+    title:"SCENARIO C: Control Valve Oscillation – Flow Loop",
+    body:`FIC-301 (gas flow control loop) is hunting — the flow swings ±15% around the 50% setpoint even in AUTO mode. The control valve FCV-301 (6-inch, globe-type, fail-close) is seen hunting visually. The DCS trend shows the output is oscillating with a period of approximately 8 seconds. The positioner is a SMART digital type. The process line pressure and upstream conditions are stable. The valve was overhauled 3 months ago with new packing installed.`
+  },
+  {
+    title:"SCENARIO D: ESD Trip – High-High Pressure",
+    body:`A production unit ESD trip occurs on PSHH-401 (High-High Pressure Switch) at 12:45. The trip shuts down the compressor C-401 and closes ESD valve XV-401. DCS alarm history shows no prior process pressure alarm (PSH-401 did not alarm before the PSHH trip). Normal operating pressure is 45 barg; PSH setpoint is 55 barg; PSHH setpoint is 58 barg. The live DCS reading of PT-401 at the time of trip was 47 barg. Operations suspects an instrument fault.`
+  },
+  {
+    title:"SCENARIO E: Loop Ground Fault – Thermocouple Circuit",
+    body:`A series of Type K thermocouples on a heat exchanger (TE-501 through TE-506) are all reading approximately 15°C above the expected process temperature simultaneously. The thermocouples were installed during a recent maintenance shutdown. The extension cables were replaced and reterminated at the junction box and at the DCS marshalling cabinet. Process conditions are stable and cross-checked with process thermometers showing normal values.`
+  },
+  {
+    title:"SCENARIO F: Fire & Gas Detector Fault",
+    body:`Toxic gas detector GD-601 (catalytic bead type, H2S service) annunciates a FAULT alarm on the F&G panel. The fault has appeared 3 times in the past 6 months, each time requiring calibration to resolve. Current reading is 0 ppm H2S. The detector is located in the wellhead area. Calibration records show it was last calibrated 8 months ago using a 25 ppm H2S span gas. Ambient temperature is –25°C (winter, Russia deployment).`
+  },
+  {
+    title:"SCENARIO G: Instrument Calibration Discrepancy – Flow Measurement",
+    body:`After a planned maintenance shutdown, FT-701 (orifice plate DP flow transmitter, 0–500 m³/hr range) reads approximately 12% lower than the reference ultrasonic flow meter FT-702 clamped on the same line. Both transmitters are confirmed calibrated and powered. The orifice plate was removed for cleaning during the shutdown. The process fluid is clean condensate at 45°C. A site quality hold has been issued pending investigation.`
+  },
+  {
+    title:"SCENARIO H: PLC Digital Input Fault",
+    body:`The PLC I/O list for Conveyor System C-801 shows digital input DI 3.5 (slot 3, channel 5 — assigned to limit switch LS-801, conveyor end-stop) is stuck at logic state '1' even when the conveyor is confirmed well away from the end-stop. Physically operating the limit switch manually in the field produces no state change at the PLC input card. The limit switch wiring is a 2-wire NC type using 24VDC. The PLC input card status LED for channel 5 remains constantly ON.`
+  },
+  {
+    title:"SCENARIO I: Vibration in Rotating Equipment – Signal Spike",
+    body:`Vibration transmitter VT-901 on compressor C-901 is showing intermittent high-reading spikes on the DCS trend. These spikes reach 12 mm/s (RVS setpoint 8 mm/s, trip setpoint 12 mm/s) instantaneously before returning to normal (3.5 mm/s). Physical checks on the compressor show no vibration felt by hand. The spikes occur 2–3 times per hour and last less than 1 second. The vibration transmitter (eddy current proximity type) signal cable runs through a shared cable tray with 415V power cables over 60 meters.`
+  },
+  {
+    title:"SCENARIO J: Valve Fails to Close on ESD Test",
+    body:`During a planned partial valve stroke test (PVST) of ESD valve XV-1001 (12-inch gate valve, fail-close, double-acting actuator), the valve is commanded to stroke to 25% closed via the smart positioner. The positioner confirms 25% position. On restoring to full open (100%), the valve is confirmed by positioner. However, during the subsequent full closure ESD test (solenoid de-energized), the valve only reaches 94% closed, with the positioner feedback showing 94%. The solenoid valve operation is confirmed. Instrument air at 6.5 bar confirmed at actuator inlet.`
+  }
+];
+
+// ============================================================
+// SCENARIO QUESTIONS (2–3 per scenario)
+// ============================================================
+const SCENARIO_QUESTIONS = [
+  // Scenario A
+  [
+    {t:"moderate",cat:"Scenario-A",q:"(Scenario A) The most likely immediate cause for LT-101 reading 100% while the level is 40% is:",choices:["High-pressure impulse line is blocked","Low-pressure impulse line is flooded (liquid-filled dry leg)","Transmitter zero drift","DCS range is incorrectly configured"],a:0,exp:"A blocked HP impulse line traps pressure, making the differential appear higher than actual and causing a high reading."},
+    {t:"hard",cat:"Scenario-A",q:"(Scenario A) To safely isolate LT-101 for inspection using a 3-valve manifold, the correct sequence is:",choices:["Open equalizer, close LP, close HP","Close HP block valve, close LP block valve, then slowly open equalizer valve","Close equalizer, close HP, then close LP","Open HP, close LP, open equalizer"],a:1,exp:"Safe DP transmitter isolation: close HP block → close LP block → open equalizer. This equalizes pressure safely across the transmitter before disconnecting."},
+    {t:"moderate",cat:"Scenario-A",q:"(Scenario A) After resolving the blocked impulse line, the transmitter reads 38% while the sight glass shows 40%. The remaining 2% discrepancy is most likely due to:",choices:["Instrument hysteresis","Density calibration error – the actual process fluid density differs from the calibration density used","DCS display rounding","Transmitter repeatability error"],a:1,exp:"DP level transmitters are calibrated based on fluid density. If actual fluid density differs from the calibration value, a proportional level error results."}
+  ],
+  // Scenario B
+  [
+    {t:"moderate",cat:"Scenario-B",q:"(Scenario B) With the feeder breaker closed, POWER ON lamp lit, and contactor de-energized, the most likely fault location is:",choices:["Feeder breaker internal fault","Control circuit fault – the start coil command is not reaching the contactor","Motor winding fault","DCS output card fault"],a:1,exp:"Power present but contactor not energizing = control circuit fault (interlock not satisfied, blown control fuse, broken control wire, or relay failure)."},
+    {t:"hard",cat:"Scenario-B",q:"(Scenario B) You trace the control circuit and find that the 'Ready-to-Start' interlock relay K3 is de-energized. K3 energizes when all of the following are satisfied: (1) Emergency stop circuit closed, (2) Oil pressure switch LSL-201 (lube oil low-level) healthy, (3) Motor space heater off. LSL-201 field reading shows the oil reservoir is full. Which is the most efficient next step?",choices:["Replace K3 relay immediately","Check each interlock input to K3 individually using a multimeter to identify which is breaking the circuit","Replace the entire control circuit card","Bypass K3 interlock and attempt to start motor"],a:1,exp:"Systematic fault isolation using a multimeter on each interlock input is the safest and most efficient method to identify which condition is preventing K3 from energizing."},
+    {t:"moderate",cat:"Scenario-B",q:"(Scenario B) While working on the motor control circuit with the PTW raised, a colleague suggests checking the DCS digital output by forcing the output ON at the engineering station. This action:",choices:["Is acceptable procedure for diagnostics","Requires an additional authorization – forcing SIS or interlock-related outputs may bypass safety functions and requires specific authorization under the PTW or MOC","Has no risk and can be done freely","Requires the motor to be running before forcing"],a:1,exp:"Forcing PLC/DCS outputs bypasses normal control logic and can create unsafe conditions. It requires explicit authorization under the PTW and must be done by qualified personnel."}
+  ],
+  // Scenario C
+  [
+    {t:"moderate",cat:"Scenario-C",q:"(Scenario C) The most likely cause of the 8-second oscillation on FIC-301 with the digital positioner installed is:",choices:["Process upset (variable upstream pressure)","Controller PID tuning – the integral (reset) time is too fast, causing sustained oscillation","Valve packing too tight causing excessive friction (stick-slip)","Valve is oversized for the application"],a:2,exp:"New packing causing high friction (stick-slip behavior) is the primary suspect when a digital positioner hunts — the positioner fights the stick-slip, creating oscillation. Combined with tight packing, this matches the 8-second period."},
+    {t:"hard",cat:"Scenario-C",q:"(Scenario C) You set the positioner to 'position hold' mode (open loop on controller) and stroke the valve manually from 0–100%. You observe the valve moves smoothly in one direction but 'jumps' in 3–5% increments in the other direction. This confirms:",choices:["Incorrect flow direction (valve installed backwards)","Stick-slip due to excessive packing friction","Positioner calibration error","Valve plug is damaged"],a:1,exp:"Jumping increments during stroking (in one direction especially) is the hallmark of stick-slip — high static friction causing the valve stem to stick then suddenly release."},
+    {t:"moderate",cat:"Scenario-C",q:"(Scenario C) To reduce stick-slip in the short term before maintenance can address the packing, the BEST temporary measure is:",choices:["Increase the controller output signal","Increase the positioner dead band – accepted industry workaround to reduce hunting while root cause is investigated","Reduce the valve supply air pressure","Put the loop in manual mode permanently"],a:1,exp:"Temporarily widening the positioner dead band prevents the positioner from fighting micro-movements caused by stick-slip. The root cause (packing adjustment) should be addressed at the next maintenance opportunity."}
+  ],
+  // Scenario D
+  [
+    {t:"moderate",cat:"Scenario-D",q:"(Scenario D) The PSHH-401 tripped at 58 barg setpoint, but PT-401 showed 47 barg at trip time and PSH-401 (55 barg) did not alarm first. This most likely indicates:",choices:["PT-401 is reading low (calibration error)","PSHH-401 switch has a spurious trip (internal switch failure or wiring fault)","Process pressure spiked beyond PT-401 range","Compressor shutdown caused rapid depressurization making PT-401 read low"],a:1,exp:"PSH (55 barg) not alarming before PSHH (58 barg) trips, with PT showing only 47 barg, indicates the PSHH switch itself spuriously tripped — not a real process pressure event."},
+    {t:"hard",cat:"Scenario-D",q:"(Scenario D) To confirm a spurious trip on PSHH-401 (discrete pressure switch), the correct diagnostic test is:",choices:["Megger test on the switch cable","Apply calibrated pressure to the switch sensing element (using a calibrated hand pump) and verify actual trip setpoint","Replace PSHH-401 immediately without testing","Compare against DCS historian only"],a:1,exp:"The definitive test for a pressure switch is to apply pressure with a traceable reference standard and record the exact trip point. This confirms if the setpoint has drifted and if the switch is functioning correctly."},
+    {t:"moderate",cat:"Scenario-D",q:"(Scenario D) Before re-starting compressor C-401 after the spurious ESD trip, what is the minimum requirement?",choices:["Verbal clearance from Operations","Formal root cause identified and documented; instrument repaired or replaced and tested; DCS bypass removed; all PTW closed; startup authorization from Operations/Engineering","Reset the DCS alarm and restart","Replace all instruments on the ESD circuit"],a:1,exp:"After an ESD trip — especially a potentially spurious one — a full investigation, repair, documentation, and authorized restart procedure is mandatory before re-commissioning."}
+  ],
+  // Scenario E
+  [
+    {t:"moderate",cat:"Scenario-E",q:"(Scenario E) All 6 thermocouples reading +15°C simultaneously after retermination strongly suggests:",choices:["All 6 thermocouple elements are damaged","A systematic error introduced during retermination – likely polarity reversal of extension cable at one common termination point (JB or marshalling)","Process temperature has changed uniformly","DCS configuration error on all channels"],a:1,exp:"A uniform positive offset across all channels after retermination points to a systematic issue — most likely reversed polarity of the common reference bus or shield at a shared termination point."},
+    {t:"hard",cat:"Scenario-E",q:"(Scenario E) A reversed Type K thermocouple extension cable generates what effect?",choices:["Zero output (0 mV)","A negative voltage (reversed EMF), causing a reading that decreases from ambient, often appearing as a temperature reading below ambient or a large offset","Random noise","No effect if the shield is properly grounded"],a:1,exp:"Reversing a thermocouple extension cable reverses the polarity of the Seebeck EMF. The transmitter/indicator subtracts the signal from CJC, causing a reading well below actual process temperature — or a consistent temperature offset depending on the system."},
+    {t:"moderate",cat:"Scenario-E",q:"(Scenario E) After correcting the polarity, TE-503 alone still reads +15°C high. The other 5 are now correct. This individual offset most likely indicates:",choices:["Wrong thermocouple type selected in DCS for TE-503's input channel","Extension cable for TE-503 is a different thermocouple type (e.g., Type J instead of Type K)","Loose terminal on TE-503 only","TE-503 element is burnt out"],a:0,exp:"A consistent +15°C offset on a single channel after polarity correction suggests the DCS input configuration for that channel is set to the wrong thermocouple type, causing an incorrect linearization and temperature conversion."}
+  ],
+  // Scenario F
+  [
+    {t:"moderate",cat:"Scenario-F",q:"(Scenario F) The most likely cause of GD-601 faulting repeatedly at –25°C ambient is:",choices:["Transmitter terminal voltage too low","Catalytic bead sensor degradation accelerated by cold temperatures, or insufficient operating temperature causing sensor element resistance outside normal range","H2S gas is present but undetected","Span gas has expired"],a:1,exp:"Catalytic bead sensors can fault at extreme temperatures. Cold conditions affect bead resistance and combustion efficiency, causing the sensor to self-diagnose a fault."},
+    {t:"hard",cat:"Scenario-F",q:"(Scenario F) The calibration interval was 8 months ago. Industry best practice for catalytic bead H2S detectors in demanding environments (cold, H2S service) recommends calibration:",choices:["Once per year regardless of environment","Every 3–6 months, or per manufacturer recommendation, especially in severe environments","Every 2 years","Only on fault – on-demand calibration"],a:1,exp:"In harsh environments (extreme temperature, high H2S concentration, humidity) catalytic bead sensors degrade faster. 3–6 month calibration intervals are industry standard for critical gas detection in such conditions."},
+    {t:"moderate",cat:"Scenario-F",q:"(Scenario F) While GD-601 is removed for replacement, what is the required compensating measure?",choices:["No action required – one detector fault is acceptable","Formal bypass notification to Safety, continuous area monitoring with portable gas detectors, access restrictions, and Operations awareness per facility bypass procedure","Only notify the shift supervisor verbally","Install a temporary fan to improve ventilation"],a:1,exp:"Bypassing a fire and gas detector requires formal documented authorization, compensating measures (portable monitoring, access restrictions), and notifications per the facility's safety bypass/override procedure."}
+  ],
+  // Scenario G
+  [
+    {t:"moderate",cat:"Scenario-G",q:"(Scenario G) FT-701 reads 12% low vs. FT-702 after shutdown maintenance where the orifice plate was removed. The most likely cause is:",choices:["Calibration drift in FT-701 transmitter","Orifice plate reinstalled in reverse orientation (wrong flow direction) or incorrect bore diameter plate installed","FT-702 is over-reading","Temperature compensation error"],a:1,exp:"A reversed orifice plate or wrong plate installation after maintenance is the top suspect for sudden, significant flow meter discrepancy. It causes a predictable, consistent reading error."},
+    {t:"hard",cat:"Scenario-G",q:"(Scenario G) If the correct orifice plate (d/D = 0.5) was inadvertently swapped for a plate with d/D = 0.45, the DP at the same flow would be approximately:",choices:["Higher – smaller bore creates more DP","Lower – larger bore creates less DP","The same – only beta ratio at design point matters","Cannot be determined without fluid properties"],a:0,exp:"A smaller orifice bore (d/D = 0.45 vs 0.5) creates higher restriction and therefore higher DP at the same flow. Since flow is calculated as √DP, the transmitter range would interpret the same flow as higher, or at the same DP, flow would read incorrectly."},
+    {t:"moderate",cat:"Scenario-G",q:"(Scenario G) To resolve the quality hold efficiently, the first physical check should be:",choices:["Recalibrate FT-701 DP transmitter","Physically verify the orifice plate tag, bore diameter, and flow direction arrow against the specification sheet before other work","Replace the orifice plate blindly","Increase DCS calibration factor to match FT-702"],a:1,exp:"The simplest, fastest check is to verify the physical orifice plate details (tag, bore, direction) against the piping and instrument specification to confirm correct installation."}
+  ],
+  // Scenario H
+  [
+    {t:"moderate",cat:"Scenario-H",q:"(Scenario H) DI 3.5 is stuck at '1' even when the limit switch is not actuated. For a normally-closed (NC) 2-wire switch on a 24VDC sourced input, a stuck-ON condition suggests:",choices:["Open circuit in switch wiring","Short circuit across the switch contacts or wiring (circuit is permanently closed)","Defective PLC input card","Loss of 24VDC supply"],a:1,exp:"A stuck ON (logic 1) for an NC switch means the circuit is permanently closed. This is a short circuit across the switch — either in the switch itself or across the wiring."},
+    {t:"hard",cat:"Scenario-H",q:"(Scenario H) To confirm a short-circuit fault in the LS-801 wiring (not the switch), the technician should:",choices:["Replace the limit switch first","Disconnect both wires from the limit switch in the field; if DI 3.5 still reads '1', the fault is in the cable (wiring short) not the switch","Check the PLC program only","Measure 24VDC at PLC input terminal"],a:1,exp:"Disconnecting the field device (LS-801) from the circuit isolates the switch from the wiring. If the input remains ON after disconnection, the fault must be in the cable (shorted conductors) rather than the switch."},
+    {t:"moderate",cat:"Scenario-H",q:"(Scenario H) The conveyor is safeguarded by this limit switch. While faulted and bypassed for investigation, the compensating safety measure must include:",choices:["No measure needed – it is a low-risk conveyor","Physical barricading of the conveyor end-stop area and prohibition of conveyor operation, or posting a dedicated watchperson at the end-stop location","Only supervisor notification is required","Tape a sign to the PLC panel"],a:1,exp:"A safety limit switch bypass on a conveyor requires physical safeguarding of the hazard zone. Compensating measures must prevent the conveyor from reaching the end-stop without protection."}
+  ],
+  // Scenario I
+  [
+    {t:"moderate",cat:"Scenario-I",q:"(Scenario I) Instantaneous vibration spikes lasting less than 1 second on VT-901, with no physical vibration felt, running 60m of cable shared with 415V power, most likely indicates:",choices:["Real high-frequency vibration above the range of human perception","Electromagnetic interference (EMI) from 415V power cables inducing spikes on the eddy-current probe signal cable","Probe air gap setting is out of range","Transmitter zero drift"],a:1,exp:"Spike duration <1 second, no physical vibration felt, long parallel cable run with power cables = electromagnetic interference. The 415V switching events (motor starts, contactors) induce voltage spikes in the unshielded proximity probe cable."},
+    {t:"hard",cat:"Scenario-I",q:"(Scenario I) To permanently resolve the EMI issue on VT-901, the BEST long-term corrective action is:",choices:["Increase vibration trip setpoint to 15 mm/s","Re-route the signal cable in a dedicated cable tray away from power cables, using properly grounded shielded coaxial cable per proximity probe specifications","Add a filter at the transmitter input","Install a vibration monitor with digital averaging"],a:1,exp:"The root cause is EMI from improper cable routing. The correct solution is physical separation of signal cables from power cables, and ensuring the eddy-current probe cable uses its specified coaxial shielded cable properly earthed at one end."},
+    {t:"moderate",cat:"Scenario-I",q:"(Scenario I) While the cable rerouting is scheduled as a work order, the temporary bypass of the high-vibration trip (VSH-901) is proposed. This bypass requires:",choices:["Operator verbal agreement only","Formal engineering risk assessment, management authorization, bypass documentation, compensating measures (e.g., enhanced manual monitoring of machine vibration), and a defined time limit for the bypass","No action – vibration is not a primary trip","Increasing alarm setpoints in the DCS configuration"],a:1,exp:"Bypassing a machinery protection trip is a high-risk activity requiring formal MOC/bypass authorization, documented compensating measures (e.g., manual vibration checks every hour), and a defined restoration timeline."}
+  ],
+  // Scenario J
+  [
+    {t:"hard",cat:"Scenario-J",q:"(Scenario J) XV-1001 closes to 94% and cannot reach 100% during ESD test. Solenoid is confirmed operating and air is at 6.5 bar. Probable cause is:",choices:["Wrong spring range installed in actuator","Mechanical obstruction in the valve body or stem (debris, stem damage) preventing full travel to closed position","Positioner calibration end-stop error","Insufficient air volume – undersized volume booster"],a:1,exp:"94% closure with confirmed pneumatics points to a mechanical obstruction (scale, debris, stem damage) preventing the valve disc/wedge from fully seating."},
+    {t:"moderate",cat:"Scenario-J",q:"(Scenario J) The valve passed its full stroke test 12 months ago. What would you review first in maintenance history?",choices:["Calibration records for the positioner","Any pigging, flushing, or process changes that could have introduced debris; and any previous ESD test records showing trend toward incomplete closure","Electrical continuity of solenoid wiring","Actuator spring replacement record"],a:1,exp:"Reviewing process history for debris-generating events (pigging, line flushes) and trending ESD test data (was 94% reported previously?) helps identify root cause and timeline."},
+    {t:"moderate",cat:"Scenario-J",q:"(Scenario J) The ESD valve is required by SIL 2 certification to fully close on demand. With it only reaching 94%, what is the correct disposition?",choices:["Accept 94% closure – it is close enough for practical safety","The valve fails the performance standard. It must be repaired and successfully retested before the ESD system can be returned to service; the safety function is currently impaired","Document and address at next major turnaround","Recalibrate the positioner to read 100% at 94% actual travel"],a:1,exp:"A SIL 2 ESD valve that cannot achieve its required safe state (full closure) has a confirmed dangerous failure. The SIS safety function is unavailable and must be restored before returning the protected equipment to service."}
+  ]
+];
+
+// ============================================================
+// STATE
+// ============================================================
+let examQuestions = [];
+let userAnswers = [];
+let submitted = false;
+let timerInterval = null;
+let timeRemaining = 90 * 60;
+let timeElapsed = 0;
+let examCount = 0;
+
+// ============================================================
+// SHUFFLE
+// ============================================================
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// ============================================================
+// GENERATE EXAM
+// ============================================================
+function generateExam() {
+  const bank = shuffle(QUESTION_BANK);
+  
+  // Build 70 regular questions from bank
+  const regular = bank.slice(0, 70);
+  
+  // Build scenario blocks (10 of them, inserted at positions 8,18,28,...,88)
+  // Each scenario block has ~3 questions = 30 questions total
+  const shuffledScenarios = shuffle([...Array(10).keys()]); // 0-9 scenario indices
+  
+  // Final 100-question array
+  let finalQuestions = [];
+  let regIdx = 0;
+  
+  for (let block = 0; block < 10; block++) {
+    // Add 7 regular questions
+    for (let r = 0; r < 7; r++) {
+      if (regIdx < regular.length) {
+        const q = {...regular[regIdx++]};
+        // Shuffle choices
+        q._shuffled = shuffleChoices(q);
+        finalQuestions.push({type:'question', data: q});
+      }
+    }
+    // Add scenario block
+    const sIdx = shuffledScenarios[block];
+    const scenario = SCENARIOS[sIdx];
+    const sqList = shuffle(SCENARIO_QUESTIONS[sIdx]);
+    
+    finalQuestions.push({type:'scenario', data: scenario});
+    sqList.forEach(sq => {
+      const q = {...sq};
+      q._shuffled = shuffleChoices(q);
+      finalQuestions.push({type:'question', data: q});
+    });
+  }
+  
+  // Trim or pad to exactly 100 questions
+  const questionItems = finalQuestions.filter(i => i.type === 'question');
+  
+  return finalQuestions.slice(0, finalQuestions.indexOf(finalQuestions.filter(i=>i.type==='question')[99])+1);
+}
+
+function shuffleChoices(q) {
+  const indices = [0, 1, 2, 3];
+  const shuffled = shuffle(indices);
+  const newChoices = shuffled.map(i => q.choices[i]);
+  const newCorrect = shuffled.indexOf(q.a);
+  return { choices: newChoices, correct: newCorrect };
+}
+
+// ============================================================
+// BUILD DOM
+// ============================================================
+function buildExam(items) {
+  const container = document.getElementById('exam-container');
+  container.innerHTML = '';
+  userAnswers = [];
+  
+  let qNum = 0;
+  items.forEach((item, idx) => {
+    if (item.type === 'scenario') {
+      const sc = item.data;
+      const div = document.createElement('div');
+      div.className = 'scenario-block';
+      div.innerHTML = `<div class="scenario-label">⚠ Industrial Scenario</div>
+        <div class="scenario-title">${sc.title}</div>
+        <div class="scenario-body">${sc.body}</div>`;
+      container.appendChild(div);
+    } else {
+      qNum++;
+      const q = item.data;
+      const sh = q._shuffled;
+      const ansIdx = userAnswers.length;
+      userAnswers.push(null);
+      
+      const card = document.createElement('div');
+      card.className = 'question-card';
+      card.id = `qcard-${ansIdx}`;
+      
+      const letters = ['A', 'B', 'C', 'D'];
+      let choicesHtml = sh.choices.map((c, ci) => `
+        <label class="choice-label" id="choice-${ansIdx}-${ci}">
+          <input type="radio" name="q${ansIdx}" value="${ci}" onchange="selectAnswer(${ansIdx}, ${ci})">
+          <span class="choice-key">${letters[ci]}</span>
+          <span class="choice-text">${c}</span>
+        </label>`).join('');
+      
+      card.innerHTML = `
+        <div class="q-meta">
+          <span class="q-number">Q${qNum} / 100</span>
+          <span class="q-difficulty diff-${q.t}">${q.t.charAt(0).toUpperCase()+q.t.slice(1)}</span>
+        </div>
+        <div class="q-text">${q.q}</div>
+        <div class="choices" id="choices-${ansIdx}">${choicesHtml}</div>
+        <div class="q-feedback" id="feedback-${ansIdx}"></div>`;
+      
+      container.appendChild(card);
+    }
+  });
+}
+
+// ============================================================
+// INTERACTION
+// ============================================================
+function selectAnswer(qIdx, choiceIdx) {
+  if (submitted) return;
+  userAnswers[qIdx] = choiceIdx;
+  
+  // Update selected style
+  const choicesDiv = document.getElementById(`choices-${qIdx}`);
+  choicesDiv.querySelectorAll('.choice-label').forEach((lbl, ci) => {
+    lbl.classList.toggle('selected', ci === choiceIdx);
+  });
+  
+  updateStatus();
+  updateProgress();
+}
+
+function updateStatus() {
+  const answered = userAnswers.filter(a => a !== null).length;
+  const skipped = userAnswers.filter(a => a === null).length;
+  const total = userAnswers.length;
+  document.getElementById('stat-answered').textContent = answered;
+  document.getElementById('stat-skipped').textContent = skipped;
+  document.getElementById('stat-current').textContent = Math.max(answered, 1);
+}
+
+function updateProgress() {
+  const answered = userAnswers.filter(a => a !== null).length;
+  const pct = (answered / Math.max(userAnswers.length, 1)) * 100;
+  document.getElementById('progress-bar').style.width = pct + '%';
+}
+
+// ============================================================
+// TIMER
+// ============================================================
+function startTimer() {
+  clearInterval(timerInterval);
+  timeRemaining = 90 * 60;
+  timeElapsed = 0;
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    timeRemaining--;
+    timeElapsed++;
+    updateTimerDisplay();
+    if (timeRemaining <= 0) {
+      clearInterval(timerInterval);
+      submitExam(true);
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const mins = Math.floor(timeRemaining / 60);
+  const secs = timeRemaining % 60;
+  const disp = document.getElementById('timer-display');
+  disp.textContent = `${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
+  disp.className = '';
+  if (timeRemaining < 300) disp.className = 'danger';
+  else if (timeRemaining < 900) disp.className = 'warning';
+}
+
+function formatElapsed(seconds) {
+  const m = Math.floor(seconds / 60);
+  const s = seconds % 60;
+  return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+
+// ============================================================
+// SUBMIT
+// ============================================================
+function submitExam(timeExpired = false) {
+  if (submitted) return;
+  
+  const unanswered = userAnswers.filter(a => a === null).length;
+  if (!timeExpired && unanswered > 0) {
+    if (!confirm(`You have ${unanswered} unanswered question(s). Submit anyway?`)) return;
+  }
+  
+  submitted = true;
+  clearInterval(timerInterval);
+  
+  let correct = 0;
+  let qIdx = 0;
+  
+  examQuestions.forEach(item => {
+    if (item.type !== 'question') return;
+    const q = item.data;
+    const sh = q._shuffled;
+    const userAns = userAnswers[qIdx];
+    const correctAns = sh.correct;
+    
+    const card = document.getElementById(`qcard-${qIdx}`);
+    const feedback = document.getElementById(`feedback-${qIdx}`);
+    const choicesDiv = document.getElementById(`choices-${qIdx}`);
+    
+    // Disable all choices
+    choicesDiv.querySelectorAll('.choice-label').forEach(lbl => lbl.classList.add('disabled'));
+    choicesDiv.querySelectorAll('input').forEach(inp => inp.disabled = true);
+    
+    // Mark correct answer
+    const correctLabel = document.getElementById(`choice-${qIdx}-${correctAns}`);
+    if (correctLabel) correctLabel.classList.add('correct-answer');
+    
+    if (userAns !== null) {
+      if (userAns === correctAns) {
+        correct++;
+        card.classList.add('answered-correct');
+        feedback.textContent = '✓ Correct';
+        feedback.className = 'q-feedback show correct';
+      } else {
+        card.classList.add('answered-incorrect');
+        const wrongLabel = document.getElementById(`choice-${qIdx}-${userAns}`);
+        if (wrongLabel) wrongLabel.classList.add('wrong-answer');
+        feedback.textContent = `✗ Incorrect. Explanation: ${q.exp || ''}`;
+        feedback.className = 'q-feedback show incorrect';
+      }
+    } else {
+      card.classList.add('answered-incorrect');
+      feedback.textContent = `— Not answered. Correct answer shown above. ${q.exp || ''}`;
+      feedback.className = 'q-feedback show incorrect';
+    }
+    
+    qIdx++;
+  });
+  
+  showResults(correct);
+  document.getElementById('submit-section').style.display = 'none';
+  document.getElementById('results-panel').style.display = 'block';
+  document.getElementById('results-panel').scrollIntoView({behavior:'smooth'});
+}
+
+function showResults(correct) {
+  const total = userAnswers.length;
+  const incorrect = userAnswers.filter((a, i) => {
+    const q = examQuestions.filter(e => e.type === 'question')[i];
+    return a !== null && a !== q?.data._shuffled.correct;
+  }).length;
+  const skipped = userAnswers.filter(a => a === null).length;
+  const pct = Math.round((correct / total) * 100);
+  
+  const scoreEl = document.getElementById('score-display');
+  scoreEl.textContent = pct + '%';
+  
+  let ratingClass, ratingText;
+  if (pct >= 90) { ratingClass = 'hq'; ratingText = 'Highly Qualified'; }
+  else if (pct >= 75) { ratingClass = 'q'; ratingText = 'Qualified'; }
+  else if (pct >= 60) { ratingClass = 'ni'; ratingText = 'Needs Improvement'; }
+  else { ratingClass = 'nr'; ratingText = 'Not Ready'; }
+  
+  scoreEl.className = `score-big ${ratingClass}`;
+  document.getElementById('skill-rating-display').innerHTML = `<span class="skill-rating ${ratingClass}">${ratingText}</span>`;
+  document.getElementById('score-sub').textContent = `${correct} correct out of ${total} questions`;
+  
+  document.getElementById('r-correct').textContent = correct;
+  document.getElementById('r-incorrect').textContent = incorrect;
+  document.getElementById('r-skipped').textContent = skipped;
+  document.getElementById('r-time').textContent = formatElapsed(timeElapsed);
+  
+  document.getElementById('progress-bar').style.width = '100%';
+}
+
+function reviewAnswers() {
+  document.getElementById('exam-container').scrollIntoView({behavior:'smooth'});
+}
+
+// ============================================================
+// START / RESET
+// ============================================================
+function startExam() {
+  document.getElementById('intro-panel').style.display = 'none';
+  document.getElementById('exam-container').style.display = 'block';
+  document.getElementById('submit-section').style.display = 'block';
+  examQuestions = generateExam();
+  buildExam(examQuestions);
+  submitted = false;
+  updateStatus();
+  updateProgress();
+  startTimer();
+  document.getElementById('exam-container').scrollIntoView({behavior:'smooth'});
+}
+
+function resetExam() {
+  if (!confirm('Generate a new exam? All current progress will be lost.')) return;
+  examCount++;
+  document.getElementById('stat-exam').textContent = examCount + 1;
+  
+  clearInterval(timerInterval);
+  submitted = false;
+  
+  document.getElementById('results-panel').style.display = 'none';
+  document.getElementById('intro-panel').style.display = 'none';
+  document.getElementById('exam-container').style.display = 'block';
+  document.getElementById('submit-section').style.display = 'block';
+  document.getElementById('timer-display').className = '';
+  
+  examQuestions = generateExam();
+  buildExam(examQuestions);
+  updateStatus();
+  updateProgress();
+  startTimer();
+  window.scrollTo({top: 0, behavior:'smooth'});
+}
+
+// ============================================================
+// INIT
+// ============================================================
+window.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => {
+    document.getElementById('loading-screen').style.opacity = '0';
+    document.getElementById('loading-screen').style.transition = 'opacity 0.6s';
+    setTimeout(() => document.getElementById('loading-screen').style.display = 'none', 600);
+  }, 1400);
+});
+</script>
+</body>
+</html>
